@@ -6,6 +6,7 @@ import { Button } from "@/components/ui/button"
 import { useLanguage } from "@/contexts/language-context"
 import { motion, useInView } from "framer-motion"
 import { useRef } from "react"
+import { BOOKING_URL, isPlainClick, useBookingDialog } from "@/components/booking-link"
 
 const MotionCard = motion(Card)
 
@@ -13,6 +14,10 @@ export function ContactSection() {
   const { t } = useLanguage()
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: "0px" })
+  const [openBooking, bookingDialog] = useBookingDialog({
+    title: t("Schedule Meeting", "Umów spotkanie"),
+    close: t("Close", "Zamknij"),
+  })
 
   const containerVariants = {
     hidden: { opacity: 0 },
@@ -99,15 +104,18 @@ export function ContactSection() {
       icon: Calendar,
       title: t("Schedule Meeting", "Umów spotkanie"),
       isButton: true,
-      buttonText: t("Book on Calendly", "Zarezerwuj przez Calendly"),
-      href: "https://calendly.com/mpasternak/ai-healthcare",
+      buttonText: t("Book a meeting", "Zarezerwuj termin"),
+      href: BOOKING_URL,
       color: "text-purple-500",
-      external: true
+      external: true,
+      booking: true
     }
   ]
 
-  const handleCardClick = (href: string, external: boolean) => {
-    if (external) {
+  const handleCardClick = (href: string, external: boolean, booking?: boolean) => {
+    if (booking) {
+      openBooking()
+    } else if (external) {
       window.open(href, '_blank', 'noopener,noreferrer')
     } else {
       window.location.href = href
@@ -149,7 +157,7 @@ export function ContactSection() {
               className="text-center cursor-pointer"
               variants={cardVariants}
               whileHover="hover"
-              onClick={() => handleCardClick(card.href, card.external)}
+              onClick={() => handleCardClick(card.href, card.external, card.booking)}
             >
               <CardContent className="pt-8 pb-8">
                 <div className={`inline-block ${card.color || 'text-primary'}`}>
@@ -180,7 +188,13 @@ export function ContactSection() {
                         href={card.href}
                         target="_blank"
                         rel="noopener noreferrer"
-                        onClick={(e) => e.stopPropagation()}
+                        onClick={(e) => {
+                          e.stopPropagation()
+                          if (card.booking && isPlainClick(e)) {
+                            e.preventDefault()
+                            openBooking()
+                          }
+                        }}
                       >
                         {card.buttonText}
                       </a>
@@ -202,6 +216,7 @@ export function ContactSection() {
           ))}
         </motion.div>
       </div>
+      {bookingDialog}
     </section>
   )
 }
