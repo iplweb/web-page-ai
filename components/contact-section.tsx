@@ -6,17 +6,18 @@ import { Button } from "@/components/ui/button"
 import { useLanguage } from "@/contexts/language-context"
 import { motion, useInView } from "framer-motion"
 import { useRef } from "react"
-import { BOOKING_URL, isPlainClick, useBookingDialog } from "@/components/booking-link"
+import { bookingUrl, isPlainClick, useBookingDialog } from "@/components/booking-link"
 
 const MotionCard = motion(Card)
 
 export function ContactSection() {
-  const { t } = useLanguage()
+  const { t, language } = useLanguage()
   const ref = useRef(null)
   const isInView = useInView(ref, { once: true, margin: "0px" })
   const [openBooking, bookingDialog] = useBookingDialog({
     title: t("Schedule Meeting", "Umów spotkanie"),
     close: t("Close", "Zamknij"),
+    language,
   })
 
   const containerVariants = {
@@ -105,7 +106,7 @@ export function ContactSection() {
       title: t("Schedule Meeting", "Umów spotkanie"),
       isButton: true,
       buttonText: t("Book a meeting", "Zarezerwuj termin"),
-      href: BOOKING_URL,
+      href: bookingUrl(language),
       color: "text-purple-500",
       external: true,
       booking: true
