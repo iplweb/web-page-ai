@@ -115,12 +115,6 @@ export default function RootLayout({
           }}
           strategy="beforeInteractive"
         />
-        <Script
-          defer
-          data-domain="ai.iplweb.pl"
-          src="https://plausible.io/js/script.hash.outbound-links.js"
-          strategy="afterInteractive"
-        />
       </head>
       <body className="font-sans">
         <LanguageProvider>

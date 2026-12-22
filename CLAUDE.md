@@ -21,7 +21,7 @@ Note: The build process has `ignoreBuildErrors: true` and `ignoreDuringBuilds: t
 
 - **App Router**: Uses Next.js 14 App Router architecture
 - **Main page**: `app/page.tsx` - composed of section components imported from `components/`
-- **Layout**: `app/layout.tsx` - contains metadata, structured data, Plausible analytics, and Vercel Analytics
+- **Layout**: `app/layout.tsx` - contains metadata, structured data, and Vercel Analytics
 - **Sections**: All page sections are separate components in `components/` directory
 
 ### Internationalization (i18n)
@@ -50,7 +50,6 @@ const { t } = useLanguage()
 - Comprehensive metadata in `app/layout.tsx` (OpenGraph, Twitter cards, robots)
 - Structured data (JSON-LD) for Person schema
 - `app/robots.ts` and `app/sitemap.ts` for SEO
-- Plausible analytics (self-hosted at plausible.io)
 - Vercel Analytics integrated
 
 ## Key Files
