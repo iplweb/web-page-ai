@@ -1,6 +1,7 @@
 import type React from "react"
 import type { Metadata } from "next"
 import { Analytics } from "@vercel/analytics/next"
+import { SiteEvents } from "@/components/site-events"
 import { Suspense } from "react"
 import Script from "next/script"
 import "./globals.css"
@@ -121,6 +122,7 @@ export default function RootLayout({
           <Suspense fallback={<LoadingSpinner />}>
             {children}
             <Analytics />
+            <SiteEvents />
           </Suspense>
         </LanguageProvider>
       </body>

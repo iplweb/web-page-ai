@@ -58,3 +58,11 @@ const { t } = useLanguage()
 - `components.json` - shadcn/ui configuration
 - `app/layout.tsx` - Metadata and analytics configuration
 - `lib/utils.ts` - Utility functions (mainly `cn()` for Tailwind)
+
+## Custom events (Vercel Web Analytics)
+
+`components/site-events.tsx` (identical copies in web-page-bpp, web-page-iplweb, web-page-dspace and
+web-page-ai) counts clicks on booking, e-mail, phone, file and GitHub links on every page by itself.
+For a new tool or form add `data-event="Name"` to a button or `data-event-used="Name"` to its
+container; use `trackEvent` only where there is no click to catch. Never send what the visitor typed
+or chose. Results: Vercel, project, Analytics, panel "Events".
